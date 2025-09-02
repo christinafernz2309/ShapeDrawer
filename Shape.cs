@@ -9,6 +9,9 @@ namespace ShapeDrawer
         private float _y;
         private int _width;
         private int _height;
+        private bool _selected;
+        private double x;
+        private double y;
 
         public Shape(int param)
         {
@@ -19,6 +22,32 @@ namespace ShapeDrawer
             _width = param;
             _height = param;
 
+        }
+
+        public Shape(int param, double x, double y) //: this(param)
+        {
+            _x = (float)x;
+            _y = (float)y;
+
+            _width = param;
+            _height = param;
+
+            _selected = false;
+
+            _color = Color.Chocolate; 
+            
+        }
+
+        public bool Selected
+        {
+            get
+            {
+                return _selected;
+            }
+            set
+            {
+                _selected = value;
+            }
         }
 
         public Color Color
@@ -84,6 +113,17 @@ namespace ShapeDrawer
         public void Draw()
         {
             SplashKit.FillRectangle(_color, _x, _y, _width, _height);
+
+            if (_selected)
+            {
+                DrawOutline();
+            }
+        }
+
+        public void DrawOutline()
+        {
+            int outlineWidth = 5 + 4;
+            SplashKit.DrawRectangle(Color.Black, _x - outlineWidth, _y - outlineWidth, _width + (2 * outlineWidth), _height + (2 * outlineWidth));
         }
         
         public bool IsAt(Point2D pt)

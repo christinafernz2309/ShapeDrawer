@@ -12,3 +12,4 @@ C:\msys64\home\Christina\ShapeDrawer-1\obj\Debug\net9.0\refint\ShapeDrawer_1.dll
 C:\msys64\home\Christina\ShapeDrawer-1\obj\Debug\net9.0\ShapeDrawer_1.pdb
 C:\msys64\home\Christina\ShapeDrawer-1\obj\Debug\net9.0\ShapeDrawer_1.genruntimeconfig.cache
 C:\msys64\home\Christina\ShapeDrawer-1\obj\Debug\net9.0\ref\ShapeDrawer_1.dll
+C:\msys64\home\Christina\ShapeDrawer-1\obj\Debug\net9.0\ShapeDrawer_1.sourcelink.json

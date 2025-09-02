@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "ShapeDrawer_1/1.0.0": {
+        "runtime": {
+          "ShapeDrawer_1.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ShapeDrawer_1/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

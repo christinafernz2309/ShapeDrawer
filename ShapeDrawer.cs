@@ -51,6 +51,30 @@ namespace ShapeDrawer
                     }
                 }
 
+                // + key to increase size of selected shapes
+                if (SplashKit.KeyTyped(KeyCode.PlusKey) || SplashKit.KeyTyped(KeyCode.EqualsKey))
+                {
+                    foreach (Shape shape in myDrawing.SelectedShapes)
+                    {
+                        shape.Width += 24;
+                        shape.Height += 24;
+                    }
+                }
+
+                // - key to decrease size of selected shapes
+                if (SplashKit.KeyTyped(KeyCode.MinusKey))
+                {
+                    foreach (Shape shape in myDrawing.SelectedShapes)
+                    {
+                        // Ensure shapes don't become too small
+                        // if (shape.Width > 24 && shape.Height > 24)
+                        // {
+                            shape.Width -= 24;
+                            shape.Height -= 24;
+                        // }
+                    }
+                }
+
                 // if (SplashKit.MouseClicked(MouseButton.LeftButton))
                 // {
                 //     MyShape.X = SplashKit.MouseX();

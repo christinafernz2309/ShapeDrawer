@@ -118,6 +118,27 @@ namespace ShapeDrawer
                     }
                 }
 
+                // s key to save
+                if (SplashKit.KeyTyped(KeyCode.SKey))
+                {
+                    myDrawing.Save("TestDrawing.txt");
+                }
+
+                // o key to load
+                if (SplashKit.KeyTyped(KeyCode.OKey))
+                {
+                    try
+                    {
+                        myDrawing.Load("TestDrawing.txt");
+                        Console.WriteLine("Drawing Loaded!");
+                    }
+                    catch (Exception e)
+                    {
+                        Console.Error.WriteLine($"Error loading file: {e.Message}");
+                    }
+                }
+
+
                 myDrawing.Draw();
 
                 SplashKit.RefreshScreen();

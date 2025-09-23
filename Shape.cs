@@ -1,4 +1,5 @@
 using SplashKitSDK;
+using ExtraMethods;
 
 namespace ShapeDrawer
 {
@@ -15,7 +16,7 @@ namespace ShapeDrawer
 
         public Shape() : this(Color.Yellow)
         {
-            
+
         }
 
         public Shape(Color color)
@@ -101,9 +102,23 @@ namespace ShapeDrawer
                 _y = value;
             }
         }
-        
+
         public abstract void DrawOutline();
         public abstract void Draw();
         public abstract bool IsAt(Point2D pt);
+
+        public virtual void SaveTo(StreamWriter writer)
+        {
+            writer.WriteColor(_color);
+            writer.WriteLine(X);
+            writer.WriteLine(Y);
+        }
+        
+        public virtual void LoadFrom(StreamReader reader)
+        {
+            _color = reader.ReadColor();
+            X = reader.ReadInteger();
+            Y = reader.ReadInteger();
+        }
     }
 }

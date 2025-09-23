@@ -1,4 +1,5 @@
 using SplashKitSDK;
+using ExtraMethods;
 
 namespace ShapeDrawer
 {
@@ -36,16 +37,16 @@ namespace ShapeDrawer
             {
                 DrawOutline();
             }
-            
+
             // Create triangle points (equilateral triangle pointing upward)
             // Top vertex
             float topX = _x + (_size / 2);
             float topY = _y;
-            
+
             // Bottom left vertex
             float bottomLeftX = _x;
             float bottomLeftY = _y + _size;
-            
+
             // Bottom right vertex
             float bottomRightX = _x + _size;
             float bottomRightY = _y + _size;
@@ -59,14 +60,14 @@ namespace ShapeDrawer
             int outlineSize = _size + 10;
             float outlineX = _x - 5;
             float outlineY = _y - 5;
-            
+
             // Create outline triangle points
             float topX = outlineX + (outlineSize / 2);
             float topY = outlineY;
-            
+
             float bottomLeftX = outlineX;
             float bottomLeftY = outlineY + outlineSize;
-            
+
             float bottomRightX = outlineX + outlineSize;
             float bottomRightY = outlineY + outlineSize;
 
@@ -78,17 +79,30 @@ namespace ShapeDrawer
             // Create triangle points for hit testing
             float topX = _x + (_size / 2);
             float topY = _y;
-            
+
             float bottomLeftX = _x;
             float bottomLeftY = _y + _size;
-            
+
             float bottomRightX = _x + _size;
             float bottomRightY = _y + _size;
 
             // Create triangle for point-in-triangle test
             Triangle triangle = SplashKit.TriangleFrom(topX, topY, bottomLeftX, bottomLeftY, bottomRightX, bottomRightY);
-            
+
             return SplashKit.PointInTriangle(pt, triangle);
+        }
+
+        public override void SaveTo(StreamWriter writer)
+        {
+            writer.WriteLine("Triangle");
+            base.SaveTo(writer);
+            writer.WriteLine(_size);
+        }
+        
+        public override void LoadFrom(StreamReader reader)
+        {
+            base.LoadFrom(reader);
+            _size = reader.ReadInteger();
         }
     }
 }

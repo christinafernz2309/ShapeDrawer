@@ -1,12 +1,16 @@
 using System;
 using ShapeDrawer;
 using SplashKitSDK;
+using ExtraMethods;
 
 public class Drawing
 {
 
     private List<Shape> _shapes;
     private Color _background;
+
+    StreamWriter writer;
+    StreamReader reader;
 
     public Drawing() : this(Color.White) { }
 
@@ -78,7 +82,79 @@ public class Drawing
         _shapes.Add(s);
     }
 
-    public void RemoveShape(Shape s) {
+    public void RemoveShape(Shape s)
+    {
         _shapes.Remove(s);
     }
+
+
+    public void Save(string filename)
+    {
+        writer = new StreamWriter(filename);
+        try
+        {
+            writer.WriteColor(Background);
+            writer.WriteLine(ShapeCount);
+            foreach (Shape s in _shapes)
+            {
+                s.SaveTo(writer);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("The error is " + ex.Message);
+        }
+        finally
+        {
+            writer.Close();
+        }
+
+    }
+    
+    public void Load(string filename)
+    {
+        reader = new StreamReader(filename);
+        try
+        {
+            Background = reader.ReadColor();
+            int count = reader.ReadInteger();
+            _shapes.Clear();
+            for (int i = 0; i < count; i++)
+            {
+                string kind = reader.ReadLine();
+                Shape s;
+                switch (kind)
+                {
+                    case "Rectangle":
+                        s = new MyRectangle();
+                        break;
+                    case "Circle":
+                        s = new MyCircle();
+                        break;
+                    case "Line":
+                        s = new MyLine();
+                        break;
+                    case "Triangle":
+                        s = new MyTriangle();
+                        break;
+
+                    default:
+                        throw new InvalidDataException("Unknown shape kind: " + kind);
+                }
+
+                s.LoadFrom(reader);
+                AddShape(s);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("There is a problem during reading the file: " + ex.Message);
+            SplashKit.CloseAllWindows();
+        }
+        finally
+        {
+            reader.Close();
+        }
+    }
+
 }

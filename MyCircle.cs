@@ -1,4 +1,5 @@
 using SplashKitSDK;
+using ExtraMethods;
 
 namespace ShapeDrawer
 {
@@ -8,7 +9,7 @@ namespace ShapeDrawer
 
         public MyCircle() : this(Color.Blue, 50 + 60)
         {
-            
+
         }
 
         public MyCircle(Color color, int radius) : base(color)
@@ -46,13 +47,26 @@ namespace ShapeDrawer
 
         public override void DrawOutline()
         {
-          SplashKit.FillCircle(Color.Black, _x, _y, _radius+5);
-       }
+            SplashKit.FillCircle(Color.Black, _x, _y, _radius + 5);
+        }
 
         public override bool IsAt(Point2D pt)
         {
 
             return SplashKit.PointInCircle(pt.X, pt.Y, _x, _y, _radius);
+        }
+
+        public override void SaveTo(StreamWriter writer)
+        {
+            writer.WriteLine("Circle");
+            base.SaveTo(writer);
+            writer.WriteLine(_radius);
+        }
+        
+        public override void LoadFrom(StreamReader reader)
+        {
+            base.LoadFrom(reader);
+            _radius = reader.ReadInteger();
         }
     }
 }

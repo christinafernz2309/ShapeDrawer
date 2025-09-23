@@ -1,4 +1,5 @@
 using SplashKitSDK;
+using ExtraMethods;
 
 namespace ShapeDrawer
 {
@@ -12,7 +13,7 @@ namespace ShapeDrawer
         {
 
         }
-        
+
         public MyRectangle(Color color, float x, float y, int width, int height) : base(color)
         {
             _x = x;
@@ -58,14 +59,29 @@ namespace ShapeDrawer
 
         public override void DrawOutline()
         {
-            SplashKit.FillRectangle(Color.Black, _x-5, _y-5, _width+10, _height+10);
-    
+            SplashKit.FillRectangle(Color.Black, _x - 5, _y - 5, _width + 10, _height + 10);
+
         }
 
         public override bool IsAt(Point2D pt)
         {
             bool check = SplashKit.PointInRectangle(pt.X, pt.Y, _x, _y, _width, _height);
             return check;
+        }
+
+        public override void SaveTo(StreamWriter writer)
+        {
+            writer.WriteLine("Rectangle");
+            base.SaveTo(writer);
+            writer.WriteLine(_width);
+            writer.WriteLine(_height);
+        }
+        
+        public override void LoadFrom(StreamReader reader)
+        {
+            base.LoadFrom(reader);
+            _width = reader.ReadInteger();
+            _height = reader.ReadInteger();
         }
     }
 

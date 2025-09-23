@@ -1,4 +1,5 @@
 using SplashKitSDK;
+using ExtraMethods;
 
 namespace ShapeDrawer
 {
@@ -61,12 +62,31 @@ namespace ShapeDrawer
         }
 
         public override bool IsAt(Point2D pt)
-        { 
+        {
             // Line from start point to end point
             Line line = SplashKit.LineFrom(_x, _y, _endX, _endY);
-            
+
             // Check if the point is on the line
             return SplashKit.PointOnLine(pt, line);
+        }
+
+        public override void SaveTo(StreamWriter writer)
+        {
+            writer.WriteLine("Line");
+            base.SaveTo(writer);
+            writer.WriteLine(_x);
+            writer.WriteLine(_y);
+            writer.WriteLine(_endX);
+            writer.WriteLine(_endY);
+        }
+
+        public override void LoadFrom(StreamReader reader)
+        {
+            base.LoadFrom(reader);
+            _x = reader.ReadInteger();
+            _y = reader.ReadInteger();
+            _endX = reader.ReadInteger();
+            _endY = reader.ReadInteger();
         }
 
     }

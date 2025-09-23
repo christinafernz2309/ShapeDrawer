@@ -3,29 +3,97 @@ namespace ShapeDrawer
 {
     public class Program
     {
+
+        private enum ShapeKind
+        {
+            Rectangle,
+            Circle,
+            Line,
+            Triangle,
+        }
+
         public static void Main()
         {
-            // Shape MyShape = new(124);
-
-            Window window = new("Shape Drawer", 800, 600);  
+            const int MAX_LINES = 5; 
             
+            Window window = new("Shape Drawer", 800, 600);
+            ShapeKind shapeToAdd = ShapeKind.Rectangle;
             Drawing myDrawing = new Drawing();
+            int lineCount = 0; 
 
             do
             {
                 SplashKit.ProcessEvents();
                 SplashKit.ClearScreen();
 
-                // left mouse button click
+                if (SplashKit.KeyTyped(KeyCode.RKey))
+                {
+                    shapeToAdd = ShapeKind.Rectangle;
+                }
+                if (SplashKit.KeyTyped(KeyCode.CKey))
+                {
+                    shapeToAdd = ShapeKind.Circle;
+                }
+                if (SplashKit.KeyTyped(KeyCode.LKey))
+                {
+                    shapeToAdd = ShapeKind.Line;
+                }
+                if (SplashKit.KeyTyped(KeyCode.TKey))
+                {
+                    shapeToAdd = ShapeKind.Triangle;
+                }
+
+                // left mouse click
                 if (SplashKit.MouseClicked(MouseButton.LeftButton))
                 {
-                    Point2D currentPosition = SplashKit.MousePosition();
-                    Console.WriteLine(currentPosition.X);
-                    Shape newlyCreatedShape = new Shape(124, currentPosition.X, currentPosition.Y);
-                    myDrawing.AddShape(newlyCreatedShape);
+                    Shape? newShape = null;
+                    bool canCreateShape = true;
 
-                    Console.WriteLine(myDrawing.ShapeCount);
+                    // Check if we can create lines when line mode is selected
+                    if (shapeToAdd == ShapeKind.Line && lineCount > 0)
+                    {
+                        canCreateShape = false;
+                    }
 
+                    if (canCreateShape)
+                    {
+                        switch (shapeToAdd)
+                        {
+                            case ShapeKind.Rectangle:
+                                newShape = new MyRectangle();
+                                if (newShape != null)
+                                {
+                                    Point2D currentPosition = SplashKit.MousePosition();
+                                    newShape.X = (float)currentPosition.X;
+                                    newShape.Y = (float)currentPosition.Y;
+                                    myDrawing.AddShape(newShape);
+                                }
+                                break;
+                            case ShapeKind.Circle:
+                                newShape = new MyCircle();
+                                if (newShape != null)
+                                {
+                                    Point2D currentPosition = SplashKit.MousePosition();
+                                    newShape.X = (float)currentPosition.X;
+                                    newShape.Y = (float)currentPosition.Y;
+                                    myDrawing.AddShape(newShape);
+                                }
+                                break;
+                            case ShapeKind.Triangle:
+                                newShape = new MyTriangle();
+                                if (newShape != null)
+                                {
+                                    Point2D currentPosition = SplashKit.MousePosition();
+                                    newShape.X = (float)currentPosition.X;
+                                    newShape.Y = (float)currentPosition.Y;
+                                    myDrawing.AddShape(newShape);
+                                }
+                                break;
+                            case ShapeKind.Line:
+                                CreateParallelLines(myDrawing, SplashKit.MousePosition(), MAX_LINES);
+                                break;
+                        }
+                    }
                 }
 
                 // right mouse click within the shape
@@ -39,74 +107,42 @@ namespace ShapeDrawer
                 {
                     myDrawing.Background = SplashKit.RandomColor();
                 }
-                
+
                 // delete or backspace to remove selected shapes
                 if (SplashKit.KeyTyped(KeyCode.DeleteKey) || SplashKit.KeyTyped(KeyCode.BackspaceKey))
                 {
                     List<Shape> shapesToRemove = new List<Shape>(myDrawing.SelectedShapes);
-                    
                     foreach (Shape shape in shapesToRemove)
                     {
                         myDrawing.RemoveShape(shape);
                     }
                 }
 
-                // + key to increase size of selected shapes
-                if (SplashKit.KeyTyped(KeyCode.PlusKey) || SplashKit.KeyTyped(KeyCode.EqualsKey))
-                {
-                    foreach (Shape shape in myDrawing.SelectedShapes)
-                    {
-                        shape.Width += 24;
-                        shape.Height += 24;
-                    }
-                }
-
-                // - key to decrease size of selected shapes
-                if (SplashKit.KeyTyped(KeyCode.MinusKey))
-                {
-                    foreach (Shape shape in myDrawing.SelectedShapes)
-                    {
-                        // Ensure shapes don't become too small
-                        // if (shape.Width > 24 && shape.Height > 24)
-                        // {
-                            shape.Width -= 24;
-                            shape.Height -= 24;
-                        // }
-                    }
-                }
-
-                // if (SplashKit.MouseClicked(MouseButton.LeftButton))
-                // {
-                //     MyShape.X = SplashKit.MouseX();
-                //     MyShape.Y = SplashKit.MouseY();
-                // }
-
-                // // space to change color
-                // if (SplashKit.KeyTyped(KeyCode.SpaceKey) && MyShape.IsAt(SplashKit.MousePosition()))
-                // {
-                //     MyShape.Color = SplashKit.RandomColor();
-                // }
-
-                // // + key to increase size
-                // if (SplashKit.KeyTyped(KeyCode.PlusKey) || SplashKit.KeyTyped(KeyCode.EqualsKey))
-                // {
-                //     MyShape.Width += 24;
-                //     MyShape.Height += 24;
-                // }
-
-                // //- key to decrease size
-                // if (SplashKit.KeyTyped(KeyCode.MinusKey))
-                // {
-                //         MyShape.Width -= 24;
-                //         MyShape.Height -= 24;
-                // }
-
-                // MyShape.Draw();
-
                 myDrawing.Draw();
 
                 SplashKit.RefreshScreen();
             } while (!window.CloseRequested);
+        }
+
+        private static void CreateParallelLines(Drawing drawing, Point2D clickPosition, int numberOfLines)
+        {
+
+            const int LINE_LENGTH = 50 + 24;
+            const float OFFSET_Y = 15.0f;   // Vertical offset
+
+            // Create the specified number of parallel horizontal lines
+            for (int i = 0; i < numberOfLines; i++)
+            {
+                
+                float startX = (float)clickPosition.X;
+                float startY = (float)clickPosition.Y + (i * OFFSET_Y);
+                float endX = startX + LINE_LENGTH;
+                float endY = startY;
+            
+                MyLine newLine = new MyLine(Color.Red, startX, startY, endX, endY);
+
+                drawing.AddShape(newLine);
+            }
         }
     }
 }

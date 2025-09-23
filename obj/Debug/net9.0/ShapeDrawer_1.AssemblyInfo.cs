@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ShapeDrawer_1")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+496434b0d8499e5a53b9720a118923e4b0cc1116")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+59d2d85b78d5b78681dc1ca7292e3121df0cae46")]
 [assembly: System.Reflection.AssemblyProductAttribute("ShapeDrawer_1")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ShapeDrawer_1")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
